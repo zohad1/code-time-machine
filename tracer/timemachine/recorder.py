@@ -18,8 +18,6 @@ from .snapshot import Camera
 from .values import USER_MODULE, clip, simple
 
 FILE = "<your code>"
-BATCH_STEPS = 400
-BATCH_SECONDS = 0.05
 _NAMES = {
     "<module>": "main program",
     "<lambda>": "lambda",
@@ -51,7 +49,7 @@ def record(
     inputs: list[str] | None = None,
     limits: Limits | None = None,
 ) -> dict:
-    """Runs ``source`` and sends its steps in batches, each a JSON array.
+    """Runs ``source`` and sends every step at once, as JSON, so that none is lost if it hangs.
 
     Returns how the program ended. ``status`` is one of ``finished``, ``error``, ``syntax-error``,
     ``needs-input``, ``too-many-steps``, ``too-much-output`` and ``too-large``.
@@ -85,8 +83,6 @@ class _Recorder:
         self.inputs = iter(inputs)
         self.limits = limits
         self.camera = Camera()
-        self.batch: list[str] = []
-        self.sent_at = time.perf_counter()
         self.steps = 0
         self.size = 0
         self.printed = 0
@@ -113,7 +109,6 @@ class _Recorder:
                 end = self.halt.end if self.halt else _describe(error)
             finally:
                 sys.settrace(None)
-        self._flush()
         # Anything printed after the last step, for example by an exit handler.
         return {**end, "steps": self.steps, **({"output": self.output} if self.output else {})}
 
@@ -122,6 +117,7 @@ class _Recorder:
     @contextmanager
     def _controlled_world(self):
         """Makes a run repeatable: same inputs, same random numbers, no waiting."""
+        names = dict(vars(builtins))
         saved = sys.stdout, sys.stderr, builtins.input, time.sleep, random.getstate()
         sys.stdout = sys.stderr = _Output(self._print)
         builtins.input = self._input
@@ -132,6 +128,10 @@ class _Recorder:
         finally:
             sys.stdout, sys.stderr, builtins.input, time.sleep = saved[:4]
             random.setstate(saved[4])
+            # The program may have replaced print or len, which the next one needs.
+            for name in vars(builtins).keys() - names.keys():
+                delattr(builtins, name)
+            vars(builtins).update(names)
 
     def _print(self, text: str) -> None:
         self.printed += len(text)
@@ -219,17 +219,9 @@ class _Recorder:
         text = json.dumps(step, separators=(",", ":"), ensure_ascii=False)
         self.steps += 1
         self.size += len(text)
-        self.batch.append(text)
+        self.send(text)
         if self.size > self.limits.size:
             self._stop("too-large")
-        if len(self.batch) >= BATCH_STEPS or time.perf_counter() - self.sent_at > BATCH_SECONDS:
-            self._flush()
-
-    def _flush(self) -> None:
-        if self.batch:
-            self.send(f"[{','.join(self.batch)}]")
-            self.batch = []
-        self.sent_at = time.perf_counter()
 
 
 class _Output(io.TextIOBase):

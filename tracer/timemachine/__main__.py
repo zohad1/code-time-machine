@@ -14,12 +14,11 @@ def main() -> None:
     parser.add_argument("--input", action="append", default=[], help="an answer to input()")
     options = parser.parse_args()
 
-    batches: list[str] = []
-    end = record(options.program.read_text("utf-8"), batches.append, options.input)
-    steps = [step for batch in batches for step in json.loads(batch)]
-    trace = json.dumps({"end": end, "steps": steps}, separators=(",", ":"), ensure_ascii=False)
+    steps: list[str] = []
+    end = record(options.program.read_text("utf-8"), steps.append, options.input)
+    trace = {"end": end, "steps": [json.loads(step) for step in steps]}
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
-    print(trace)
+    print(json.dumps(trace, separators=(",", ":"), ensure_ascii=False))
 
 
 if __name__ == "__main__":
