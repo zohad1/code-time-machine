@@ -54,11 +54,11 @@ class Run:
 @pytest.fixture
 def run():
     def run_source(source: str, inputs: list[str] | None = None, **limits: int) -> Run:
-        batches: list[str] = []
-        end = record(source, batches.append, inputs, Limits(**limits))
+        steps: list[str] = []
+        end = record(source, steps.append, inputs, Limits(**limits))
         result = Run(end)
         stack, frames, heap = [], {}, {}
-        for step in (step for batch in batches for step in json.loads(batch)):
+        for step in map(json.loads, steps):
             stack = step.get("stack", stack)
             frames = {**frames, **{int(k): v for k, v in step.get("frames", {}).items()}}
             heap = {**heap, **{int(k): v for k, v in step.get("heap", {}).items()}}

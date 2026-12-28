@@ -4,6 +4,9 @@ import builtins
 import random
 import sys
 import time
+from types import SimpleNamespace
+
+from timemachine import record
 
 
 def test_endless_loops_stop_and_keep_their_steps(run):
@@ -65,9 +68,18 @@ def test_everything_is_put_back_afterwards(run):
     assert (sys.stdout, builtins.input, time.sleep, random.getstate(), sys.gettrace()) == before
 
 
-def test_steps_arrive_while_the_program_runs():
-    from timemachine import record
+def test_sends_each_step_before_the_next_line_runs():
+    sent: list[str] = []
+    seen: list[int] = []
+    sys.modules["probe"] = SimpleNamespace(look=lambda: seen.append(len(sent)))
+    try:
+        record("import probe\nprobe.look()\nprobe.look()\n", sent.append)
+    finally:
+        del sys.modules["probe"]
+    assert seen == [2, 3]
 
-    batches: list[str] = []
-    record("for n in range(2000):\n    pass\n", batches.append)
-    assert len(batches) > 5
+
+def test_a_program_cannot_spoil_the_next_one(run):
+    run("import builtins\nbuiltins.len = None\nbuiltins.extra = 1\nprint = None\n")
+    result = run("print(len([1, 2]))\ntry:\n    extra\nexcept NameError:\n    print('gone')\n")
+    assert result.output == "2\ngone\n"
