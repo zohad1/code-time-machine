@@ -1,0 +1,23 @@
+[project]
+name = "timemachine"
+version = "1.0.0"
+description = "Records every step of a Python program as a compact, replayable trace."
+requires-python = ">=3.12"
+license = "MIT"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
