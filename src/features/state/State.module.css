@@ -1,0 +1,263 @@
+.panel {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.call h2 {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding-bottom: 5px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 650;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.call:not([data-current]) h2 {
+  border-color: var(--line);
+}
+
+.swatch {
+  align-self: center;
+  width: 11px;
+  height: 11px;
+}
+
+.call h2 small {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.variables {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.variable {
+  display: grid;
+  grid-template-columns: minmax(76px, max-content) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.variable dt button {
+  min-height: 30px;
+  padding: 0 7px;
+  margin-left: -7px;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+.variable dt button:hover {
+  background: var(--sand-pale);
+}
+
+.variable dt button[aria-pressed="true"] {
+  color: var(--paper);
+  background: #8b3a8f;
+}
+
+.variable dd {
+  justify-self: start;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 3px 6px;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.content {
+  border-radius: 3px;
+}
+
+.content[data-changed] {
+  background: var(--ochre);
+}
+
+.simple {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.simple[data-kind="str"],
+.simple[data-kind="bytes"] {
+  color: #2f6b46;
+}
+
+.simple[data-kind="int"],
+.simple[data-kind="float"],
+.simple[data-kind="bool"],
+.simple[data-kind="complex"] {
+  color: #2748a8;
+}
+
+.simple[data-kind="none"] {
+  color: var(--ink-soft);
+}
+
+.content[data-changed] .simple {
+  color: var(--ink);
+}
+
+.faint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.content[data-changed] .faint {
+  color: var(--ink);
+}
+
+.object {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.badge {
+  flex: none;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--paper);
+  text-align: center;
+  background: var(--ink);
+  border-radius: 10px;
+}
+
+.items {
+  display: inline-flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  align-items: flex-start;
+}
+
+.cell {
+  display: grid;
+  justify-items: center;
+}
+
+.cell > .content {
+  min-width: 34px;
+  padding: 2px 8px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+}
+
+.cell + .cell > .content {
+  border-left-width: 0;
+}
+
+.items[data-type="tuple"] .cell > .content {
+  border-style: dashed;
+}
+
+.items[data-type="set"],
+.items[data-type="frozenset"] {
+  gap: 5px;
+}
+
+.items[data-type="set"] .cell > .content,
+.items[data-type="frozenset"] .cell > .content {
+  border-width: 1px;
+  border-radius: 14px;
+}
+
+.cell > .content[data-changed] {
+  background: var(--ochre);
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+}
+
+.bar {
+  width: calc(100% - 8px);
+  background: var(--ink);
+  transition: height 160ms ease-out;
+}
+
+.cell:has(> .content[data-changed]) .bar {
+  background: #c98a00;
+}
+
+.position {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.pointer + .pointer {
+  border-top: 1px solid var(--paper);
+}
+
+.pointer {
+  width: 100%;
+  text-align: center;
+  padding: 0 5px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 17px;
+  color: var(--paper);
+  background: var(--blue);
+}
+
+.rows,
+.record {
+  display: inline-grid;
+  border: 1px solid var(--ink);
+}
+
+.record {
+  border-radius: 6px;
+}
+
+.type {
+  padding: 1px 8px;
+  font-size: 12.5px;
+  font-weight: 650;
+  background: var(--sand-pale);
+  border-radius: 5px 5px 0 0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 6px;
+  border-top: 1px solid var(--line);
+}
+
+.rows > .row:first-child {
+  border-top: 0;
+}
+
+.row > .content {
+  padding: 1px 4px;
+}
+
+.field {
+  font-size: 13.5px;
+}

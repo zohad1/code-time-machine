@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Code Time Machine</title>
+  <rect width="64" height="64" rx="12" fill="#fafaf7" />
+  <path d="M8 34c0-12 10-18 24-16s24 4 24 14-10 16-24 16S8 44 8 34z" fill="#ead8b8" />
+  <path d="M14 26h12v5H14zM20 34h14v5H20zM30 42h10v5H30z" fill="#15140f" />
+  <circle cx="47" cy="24" r="5" fill="#dc3f27" />
+  <path d="M42 8h2v48h-2z" fill="#15140f" />
+</svg>

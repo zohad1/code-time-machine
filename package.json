@@ -1,6 +1,6 @@
 {
   "name": "code-time-machine",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Paste Python, then scrub backwards and forwards through every step it took.",
   "license": "MIT",
