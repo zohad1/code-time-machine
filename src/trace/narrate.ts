@@ -25,7 +25,9 @@ export function narrate(history: History, index: number, source: string[]): Part
       const start: Part[] = isNew
         ? ['A new ', code(name.replace(CONSTRUCTOR, '')), ' is being made']
         : [code(name), ' was called'];
-      const list = shown.map(([key, value]): Part[] => [code(`${key} = ${inline(value, state)}`)]);
+      const list = shown.map(([key, value]): Part[] => [
+        code(`${key} = ${inline(value, state, 26)}`),
+      ]);
       return [...start, ...(list.length > 0 ? [' with ', ...join(list)] : []), '.'];
     }
     case 'return': {
