@@ -12,6 +12,8 @@ const headers = {
 export default defineConfig({
   plugins: [react()],
   worker: { format: 'es' },
+  // Inlined fonts would need a weaker security policy.
+  build: { assetsInlineLimit: 0, chunkSizeWarningLimit: 700 },
   preview: { headers },
   test: { include: ['tests/unit/**/*.test.ts'] },
 });
