@@ -1,0 +1,12 @@
+node_modules/
+dist/
+public/engine/
+test-results/
+playwright-report/
+.cache/
+*.tsbuildinfo
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env*
