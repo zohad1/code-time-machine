@@ -20,7 +20,7 @@ engine.then(
 self.addEventListener('message', async ({ data }: MessageEvent<RunRequest>) => {
   const { id, source, inputs } = data;
   const python = await engine;
-  const send = (json: string) => post({ type: 'steps', id, json });
+  const send = (json: string) => post({ type: 'step', id, json });
   const run = python.globals.get('run') as (...args: unknown[]) => string;
   post({ type: 'end', id, end: JSON.parse(run(source, send, JSON.stringify(inputs))) });
 });
