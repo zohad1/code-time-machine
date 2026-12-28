@@ -1,0 +1,78 @@
+.sentence {
+  min-height: 2.7em;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.sentence code {
+  overflow-wrap: anywhere;
+}
+
+.ending {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--sand-pale);
+  border-left: 5px solid var(--red);
+}
+
+.ending button {
+  min-height: 32px;
+  padding: 0;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+.answer {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.answer input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 10px;
+  font-family: var(--mono);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+
+.answer button {
+  min-height: 38px;
+  padding: 0 16px;
+  color: var(--paper);
+  text-decoration: none;
+  background: var(--ink);
+}
+
+.output h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.output pre,
+.output p {
+  max-height: 180px;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  font: 14px / 1.5 var(--mono);
+  white-space: pre-wrap;
+}
+
+.output p {
+  font-family: var(--sans);
+  color: var(--ink-soft);
+}
