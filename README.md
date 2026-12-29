@@ -2,6 +2,8 @@
 
 **See what your Python really did.** Paste a program, press Run, then drag backwards and forwards through every step.
 
+**[Open code-time-machine-eight.vercel.app](https://code-time-machine-eight.vercel.app)**
+
 [![CI](https://github.com/zohad1/code-time-machine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/code-time-machine/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-15140f)](LICENSE)
 
